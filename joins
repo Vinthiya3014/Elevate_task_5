@@ -1,0 +1,43 @@
+--two related tables
+SELECT s.student_id, s.name, s.gender, r.room_type, h.hostel_name
+FROM student s
+JOIN allocation a ON s.student_id = a.student_id
+JOIN room r ON a.room_id = r.room_id
+JOIN hostel h ON r.hostel_id = h.hostel_id;
+
+--inner join
+SELECT s.student_id, s.name, r.room_type, h.hostel_name
+FROM student s
+INNER JOIN allocation a ON s.student_id = a.student_id
+INNER JOIN room r ON a.room_id = r.room_id
+INNER JOIN hostel h ON r.hostel_id = h.hostel_id;
+
+--left join
+SELECT s.student_id, s.name, r.room_type, h.hostel_name
+FROM student s
+LEFT JOIN allocation a ON s.student_id = a.student_id
+LEFT JOIN room r ON a.room_id = r.room_id
+LEFT JOIN hostel h ON r.hostel_id = h.hostel_id;
+
+--right join
+SELECT s.student_id, s.name, r.room_type, h.hostel_name
+FROM student s
+RIGHT JOIN allocation a ON s.student_id = a.student_id
+RIGHT JOIN room r ON a.room_id = r.room_id
+RIGHT JOIN hostel h ON r.hostel_id = h.hostel_id;
+
+--full join
+SELECT s.student_id, s.name, r.room_type, h.hostel_name
+FROM student s
+LEFT JOIN allocation a ON s.student_id = a.student_id
+LEFT JOIN room r ON a.room_id = r.room_id
+LEFT JOIN hostel h ON r.hostel_id = h.hostel_id
+
+UNION
+
+SELECT s.student_id, s.name, r.room_type, h.hostel_name
+FROM student s
+RIGHT JOIN allocation a ON s.student_id = a.student_id
+RIGHT JOIN room r ON a.room_id = r.room_id
+RIGHT JOIN hostel h ON r.hostel_id = h.hostel_id;
+
